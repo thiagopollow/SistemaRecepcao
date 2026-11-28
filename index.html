@@ -208,7 +208,7 @@ summary {
 }
 summary::before,
 summary::after {
-  position: static;
+  position: relative;
   top: 0;
   left: 0;
 }
@@ -269,9 +269,8 @@ details[open] summary::after {
   filter: brightness(200%);
 }
 details::before {
-  content: "← Click This Button";
   color: var(--secoColor);
-  position: absolute;
+  position: relative;
   margin-left: 80px;
   padding: 10px 10px;
   opacity: 0.4;
