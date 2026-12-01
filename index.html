@@ -22,12 +22,21 @@
       padding: 15px;
     }
 
-    /* Container do Menu */
+    /* Barra Superior que segura os botões principais e o menu hambúrguer à direita */
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 15px;
+      margin-bottom: 15px;
+    }
+
+    /* Container do Menu Principal */
     .menu-container {
       display: flex;
       gap: 15px;
-      margin-bottom: 15px;
       flex-wrap: wrap;
+      flex: 1;
     }
 
     /* Estilo Base do Botão Box */
@@ -87,7 +96,7 @@
       transition: all 0.25s ease;
     }
 
-    /* ---- TEMA BOTÃO 1: PASSAGEM DE PLANTÃO (Laranja/Coral) ---- */
+    /* ---- TEMA BOTÃO 1: PASSAGEM DE PLANTÃO ---- */
     .btn-card[data-theme="plantao"] .icon-box {
       background-color: #fff3e0;
       color: #e65100;
@@ -99,7 +108,7 @@
       background-color: #e06d53;
     }
 
-    /* ---- TEMA BOTÃO 2: COFRE DO PACIENTE (Vermelho) ---- */
+    /* ---- TEMA BOTÃO 2: COFRE DO PACIENTE ---- */
     .btn-card[data-theme="cofre"] .icon-box {
       background-color: #ffebee;
       color: #d32f2f;
@@ -115,7 +124,7 @@
       background-color: #ff0000;
     }
 
-    /* ---- TEMA BOTÃO 3: PERTENCES PACIENTE (Azul) ---- */
+    /* ---- TEMA BOTÃO 3: PERTENCES PACIENTE ---- */
     .btn-card[data-theme="pertences"] .icon-box {
       background-color: #0052cc;
       color: #ffffff;
@@ -130,13 +139,14 @@
     .btn-card[data-theme="pertences"] .indicator-bar {
       background-color: #0052cc;
     }
-     /* ---- TEMA BOTÃO 4: PERTENCES PACIENTE (Azul) ---- */
+
+    /* ---- TEMA BOTÃO 4: PROTOCOLO DE AIH ---- */
     .btn-card[data-theme="AIH"] .icon-box {
       background-color: #0B751C;
       color: #ffffff;
     }
     .btn-card[data-theme="AIH"] .btn-text span:first-child {
-      color:#0B751C;
+      color: #0B751C;
       font-style: italic;
     }
     .btn-card[data-theme="AIH"] .btn-text span:last-child {
@@ -146,13 +156,13 @@
       background-color: #0B751C;
     }
 
-     /* ---- TEMA BOTÃO 5: PERTENCES PACIENTE (Azul) ---- */
+    /* ---- TEMA BOTÃO 5: ENVIAR E-MAIL ---- */
     .btn-card[data-theme="email"] .icon-box {
       background-color: #DAA520;
       color: #ffffff;
     }
     .btn-card[data-theme="email"] .btn-text span:first-child {
-      color:#DAA520;
+      color: #DAA520;
       font-style: italic;
     }
     .btn-card[data-theme="email"] .btn-text span:last-child {
@@ -173,6 +183,103 @@
       transform: scaleX(1);
     }
 
+    /* =======================================================
+       SUBMENU CANTO SUPERIOR DIREITO (2cm x 2cm)
+       ======================================================= */
+    .submenu-wrapper {
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .hamburger-btn {
+      width: 2cm;
+      height: 2cm;
+      background: #ffffff;
+      border: 1px solid #e0e0e0;
+      border-radius: 8px;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .hamburger-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+      border-color: #b0b0b0;
+    }
+
+    /* Os três traços horizontais */
+    .hamburger-btn span {
+      display: block;
+      width: 32px;
+      height: 4px;
+      background-color: #2c3e50;
+      border-radius: 2px;
+      transition: 0.2s;
+    }
+
+    /* Janela Suspensa (Dropdown) do Submenu */
+    .dropdown-menu {
+      display: none;
+      position: absolute;
+      top: calc(2cm + 8px);
+      right: 0;
+      background: #ffffff;
+      min-width: 240px;
+      border: 1px solid #e0e0e0;
+      border-radius: 8px;
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+      z-index: 1000;
+      overflow: hidden;
+    }
+
+    .dropdown-menu.show {
+      display: block;
+    }
+
+    .dropdown-header {
+      background-color: #f8f9fa;
+      padding: 10px 15px;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: #6c757d;
+      border-bottom: 1px solid #e0e0e0;
+    }
+
+    .dropdown-item {
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #2c3e50;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+      border-bottom: 1px solid #f1f1f1;
+    }
+
+    .dropdown-item:last-child {
+      border-bottom: none;
+    }
+
+    .dropdown-item:hover {
+      background-color: #f0f4f8;
+      color: #0052cc;
+    }
+
+    .dropdown-item.active-sub {
+      background-color: #e6f0ff;
+      color: #0052cc;
+      border-left: 4px solid #0052cc;
+    }
+
     /* Estilo do Iframe */
     iframe {
       width: 100%;
@@ -182,72 +289,102 @@
       background: #ffffff;
       box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
     }
-    
   </style>
 </head>
 <body>
 
-  <!-- MENU COM OS BOTÕES ESTILIZADOS -->
-  <div class="menu-container">
+  <!-- BARRA SUPERIOR: BOTÕES PRINCIPAIS + SUBMENU DIREITO -->
+  <div class="top-bar">
 
-    <!-- Botão 1 -->
-    <div class="btn-card active" data-theme="plantao" onclick="carregarPagina(this, 'https://script.google.com/macros/s/AKfycbyuA7hcnHrSazPXKzPxKN9YHprYVMsWFnTkZhVSot6j5MwxqyfITSXoDoWWKw1BincqiQ/exec')">
-      <div class="icon-box">
-        <i class="fa-solid fa-clipboard-list"></i>
+    <!-- MENU COM OS BOTÕES ESTILIZADOS -->
+    <div class="menu-container">
+
+      <!-- Botão 1 -->
+      <div class="btn-card active" data-theme="plantao" onclick="carregarPagina(this, 'https://script.google.com/macros/s/AKfycbyuA7hcnHrSazPXKzPxKN9YHprYVMsWFnTkZhVSot6j5MwxqyfITSXoDoWWKw1BincqiQ/exec')">
+        <div class="icon-box">
+          <i class="fa-solid fa-clipboard-list"></i>
+        </div>
+        <div class="btn-text">
+          <span>PASSAGEM DE</span>
+          <span>PLANTÃO</span>
+        </div>
+        <div class="indicator-bar"></div>
       </div>
-      <div class="btn-text">
-        <span>PASSAGEM DE</span>
-        <span>PLANTÃO</span>
+
+      <!-- Botão 2 -->
+      <div class="btn-card" data-theme="cofre" onclick="carregarPagina(this, 'https://script.google.com/macros/s/AKfycbwcQlve63NjFr4Yl-NPntxE9LK81wuGJQOeJWShmbNaYGsFwNyeZmq9qm3aGjVD5DxP/exec')">
+        <div class="icon-box">
+          <i class="fa-solid fa-lock"></i>
+        </div>
+        <div class="btn-text">
+          <span>COFRE DO</span>
+          <span>PACIENTE</span>
+        </div>
+        <div class="indicator-bar"></div>
       </div>
-      <div class="indicator-bar"></div>
+
+      <!-- Botão 3 -->
+      <div class="btn-card" data-theme="pertences" onclick="carregarPagina(this, 'https://script.google.com/macros/s/AKfycbzH_l-TcLJWOxW-uWZvaV2OO72vG6c9E-j4fiH14TifXErQeBwMrDDvlyjJ2ouiU2LJ/exec')">
+        <div class="icon-box">
+           <i class="fa-solid fa-clipboard-list"></i>
+        </div>
+        <div class="btn-text">
+          <span>PERTENCES</span>
+          <span>PACIENTE</span>
+        </div>
+        <div class="indicator-bar"></div>
+      </div>
+
+      <!-- Botão 4 -->
+      <div class="btn-card" data-theme="AIH" onclick="carregarPagina(this, 'https://script.google.com/a/macros/stacasa.com.br/s/AKfycbzcU9N0XEBKyz26e323_5YCFCoJFdTKiBetvS87fw0ZdwuF_isemReFhGzdDu541BGQ/exec')">
+        <div class="icon-box">
+         <i class="fa-solid fa-file-medical"></i>
+        </div>
+        <div class="btn-text">
+          <span>PROTOCOLO</span>
+          <span>DE AIH</span>
+        </div>
+        <div class="indicator-bar"></div>
+      </div>
+
+      <!-- Botão 5 -->
+      <div class="btn-card" data-theme="email" onclick="carregarPagina(this, 'https://script.google.com/macros/s/AKfycbygH5fmWBWwqPfB1l2FOK591d9b2bxiR7DRuPCxDgG6I2UxIgyd2xOrWSqpffEhn_Eo1g/exec')">
+        <div class="icon-box">
+         <i class="fa-solid fa-envelope-open-text"></i>
+        </div>
+        <div class="btn-text">
+          <span>ENVIAR</span>
+          <span>E-MAIL</span>
+        </div>
+        <div class="indicator-bar"></div>
+      </div>
+
     </div>
 
-    <!-- Botão 2 -->
-    <div class="btn-card" data-theme="cofre" onclick="carregarPagina(this, 'https://script.google.com/macros/s/AKfycbwcQlve63NjFr4Yl-NPntxE9LK81wuGJQOeJWShmbNaYGsFwNyeZmq9qm3aGjVD5DxP/exec')">
-      <div class="icon-box">
-        <i class="fa-solid fa-lock"></i>
-      </div>
-      <div class="btn-text">
-        <span>COFRE DO</span>
-        <span>PACIENTE</span>
-      </div>
-      <div class="indicator-bar"></div>
-    </div>
+    <!-- BOTÃO HAMBÚRGUER (2cm x 2cm) NO CANTO SUPERIOR DIREITO -->
+    <div class="submenu-wrapper">
+      <button class="hamburger-btn" onclick="toggleSubmenu(event)" title="Mais opções do sistema">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
 
-    <!-- Botão 3 -->
-    <div class="btn-card" data-theme="pertences" onclick="carregarPagina(this, 'https://script.google.com/macros/s/AKfycbzH_l-TcLJWOxW-uWZvaV2OO72vG6c9E-j4fiH14TifXErQeBwMrDDvlyjJ2ouiU2LJ/exec')">
-      <div class="icon-box">
-         <i class="fa-solid fa-clipboard-list"></i>
+      <!-- OPÇÕES DO SUBMENU (ADICIONE SEUS LINKS EXTRAS AQUI) -->
+      <div id="dropdownMenu" class="dropdown-menu">
+        <div class="dropdown-header">Mais Opções do Sistema</div>
+        
+        <div class="dropdown-item" onclick="carregarPaginaSubmenu(this, 'COLE_AQUI_O_LINK_DA_OPCAO_1')">
+          <i class="fa-solid fa-chart-line"></i> Relatórios Gerenciais
+        </div>
+        
+        <div class="dropdown-item" onclick="carregarPaginaSubmenu(this, 'COLE_AQUI_O_LINK_DA_OPCAO_2')">
+          <i class="fa-solid fa-users-gear"></i> Cadastro de Usuários
+        </div>
+        
+        <div class="dropdown-item" onclick="carregarPaginaSubmenu(this, 'COLE_AQUI_O_LINK_DA_OPCAO_3')">
+          <i class="fa-solid fa-circle-question"></i> Ajuda / Suporte
+        </div>
       </div>
-      <div class="btn-text">
-        <span>PERTENCES</span>
-        <span>PACIENTE</span>
-      </div>
-      <div class="indicator-bar"></div>
-    </div>
-
-     <!-- Botão 4 -->
-    <div class="btn-card" data-theme="AIH" onclick="carregarPagina(this, 'https://script.google.com/a/macros/stacasa.com.br/s/AKfycbzcU9N0XEBKyz26e323_5YCFCoJFdTKiBetvS87fw0ZdwuF_isemReFhGzdDu541BGQ/exec')">
-      <div class="icon-box">
-       <i class="fa-solid fa-file-medical"></i>
-      </div>
-      <div class="btn-text">
-        <span>PROTOCOLO</span>
-        <span>DE AIH</span>
-      </div>
-      <div class="indicator-bar"></div>
-    </div>
-
-    <!-- Botão 5 -->
-    <div class="btn-card" data-theme="email" onclick="carregarPagina(this, 'https://script.google.com/macros/s/AKfycbygH5fmWBWwqPfB1l2FOK591d9b2bxiR7DRuPCxDgG6I2UxIgyd2xOrWSqpffEhn_Eo1g/exec')">
-      <div class="icon-box">
-       <i class="fa-solid fa-envelope-open-text"></i>
-      </div>
-      <div class="btn-text">
-        <span>ENVIAR</span>
-        <span>E-MAIL</span>
-      </div>
-      <div class="indicator-bar"></div>
     </div>
 
   </div>
@@ -256,17 +393,46 @@
   <iframe id="conteudoJanela" src="https://script.google.com/macros/s/AKfycbxCy48lHizT6DvDjjLtkp5ArgOmVfH1-vG9Ce81wh6FJqFRRCSoZ9VrTRzRII2VmZ2M/exec"></iframe>
 
   <script>
+    // Carrega página a partir dos botões principais
     function carregarPagina(elemento, url) {
-      // 1. Remove a classe 'active' de todos os botões
-      const botoes = document.querySelectorAll('.btn-card');
-      botoes.forEach(btn => btn.classList.remove('active'));
+      // Remove seleção dos botões principais e dos itens do submenu
+      document.querySelectorAll('.btn-card').forEach(btn => btn.classList.remove('active'));
+      document.querySelectorAll('.dropdown-item').forEach(item => item.classList.remove('active-sub'));
 
-      // 2. Adiciona a classe 'active' apenas no botão clicado
+      // Ativa o botão clicado
       elemento.classList.add('active');
 
-      // 3. Atualiza o link do iframe
+      // Atualiza o link do iframe
       document.getElementById('conteudoJanela').src = url;
     }
+
+    // Carrega página a partir das opções do submenu direito
+    function carregarPaginaSubmenu(elemento, url) {
+      // Remove seleção dos botões principais e dos itens do submenu
+      document.querySelectorAll('.btn-card').forEach(btn => btn.classList.remove('active'));
+      document.querySelectorAll('.dropdown-item').forEach(item => item.classList.remove('active-sub'));
+
+      // Destaca a opção selecionada no submenu
+      elemento.classList.add('active-sub');
+
+      // Fecha o submenu e carrega a página no iframe
+      document.getElementById('dropdownMenu').classList.remove('show');
+      document.getElementById('conteudoJanela').src = url;
+    }
+
+    // Abre e fecha o submenu
+    function toggleSubmenu(event) {
+      event.stopPropagation();
+      document.getElementById('dropdownMenu').classList.toggle('show');
+    }
+
+    // Fecha o submenu automaticamente se clicar fora dele
+    window.addEventListener('click', function(event) {
+      const dropdown = document.getElementById('dropdownMenu');
+      if (dropdown.classList.contains('show')) {
+        dropdown.classList.remove('show');
+      }
+    });
   </script>
 </body>
 </html>
